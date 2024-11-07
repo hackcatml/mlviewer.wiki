@@ -121,6 +121,7 @@ When the function is called, it will appear in the `Watch on Addr` panel.
 `[+]` indicates entering the function, while `[-]` indicates leaving it.  
 To adjust the number of arguments to monitor, move the slide bar.  
 To clear the panel, click the Clear button.  
+Closing the `Watch on Addr` panel will detach all interceptors.  
 ![image](https://github.com/user-attachments/assets/5c4a966d-4750-4735-b86f-3c9177200364)
 
 ## Backtrace
