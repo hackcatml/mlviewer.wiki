@@ -3,7 +3,10 @@
 - [Attach](#attach)
 - [Move to the Offset](#move-to-the-offset)
 - [Move to the Address](#move-to-the-address)
+- [Hex Edit](#hex-edit)
 - [Watch Memory](#watch-memory)
+  - [Refresh memory](#refresh-memory)
+  - [Move forward, backward](#move-forward-backward)
 - [Disassemble](#disassemble)
 - [History](#history)
 - [Watch Function](#watch-function)
@@ -66,10 +69,24 @@ Enter the address you want to move to and press Enter or click the "GO" button.
 This will display the memory at the specified address.  
 Hexadecimal calculations (e.g., `756966f550 + 100`) are supported.
 
+## Hex Edit
+Click the HexEdit button or press F2 to begin editing the memory.<br>
+Edited memory values will be highlighted in red.<br>
+When finished, click the Done button or press F2 again.<br>
+![image](https://github.com/user-attachments/assets/5f836eff-11bc-42c9-9622-643d5eb401d9)
+
 ## Watch Memory
 Check the `Watch` checkbox to enable memory refresh.<br>
 You can adjust the refresh interval by increasing or decreasing the number in the field next to the `Watch` checkbox.<br>
 ![image](https://github.com/user-attachments/assets/027a01df-e0d3-42ff-9e3a-0c406f39fc52)
+
+### Refresh Memory
+Click the `↻` button or press `F3` to refresh the memory at the current address.<br>
+![image](https://github.com/user-attachments/assets/0f8bd711-a536-4d6f-ba2d-be5d79684c5e)
+
+### Move Forward, Backward
+Click the `◀︎` or `▶︎` button to navigate through previously visited addresses.<br>
+![image](https://github.com/user-attachments/assets/9044b2f8-4b0c-4aed-842c-277f5ed253d7)
 
 ## Disassemble
 Click the `Disasm` button to display the disassembled code for the current address.<br>
