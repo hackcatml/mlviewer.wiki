@@ -215,6 +215,14 @@ The regex pattern `\w+` will exclude any memory ranges with paths containing one
 ![image](https://github.com/user-attachments/assets/de7d32f5-a37a-4369-895e-9791d25b7054)
 
 # Memory Patch
+In the `Scan Result` widget, right-click on the address and select the `Patch` option,  
+![image](https://github.com/user-attachments/assets/2d3695e5-3e08-4450-8e1d-6f87e8a1b579)
+
+or, in the hex viewer, right-click on the address and select the `Memory Patch` option.  
+![image](https://github.com/user-attachments/assets/d5c720dc-7db7-4a8e-a09f-ca403828d286)
+
+Select a type of value to write, enter the value, and click the Apply button. This will patch the memory with the specified value.  
+![image](https://github.com/user-attachments/assets/36dbc8a0-a227-408a-85fe-01f0812b5d07)
 
 # Module Dump
 Go to the `List IMG` tab to display loaded modules.  
