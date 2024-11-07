@@ -74,3 +74,16 @@ You can adjust the refresh interval by increasing or decreasing the number in th
 ## Disassemble
 Click the `Disasm` button to display the disassembled code for the current address.<br>
 ![image](https://github.com/user-attachments/assets/c305726e-cc21-4ad6-b55d-6e11bfc6be2e)
+
+## History
+Click the History button to view the addresses you've visited.<br>
+You can add comments in the Description column.<br>
+If functions or registers are being watched by the interceptor, they will be marked as `Watch func` or `Watch regs` in the Stat column.<br>
+Clicking an address in the history will navigate to that address.<br>
+![image](https://github.com/user-attachments/assets/828a0bff-fa10-49e0-b3c1-db1d0570065d)
+
+To manually add an address, click Add to history on the desired address.<br>
+![image](https://github.com/user-attachments/assets/838b60cb-805a-40fc-9882-c2358c51d06b)
+
+To remove an address, select it and press the Delete key.
+
