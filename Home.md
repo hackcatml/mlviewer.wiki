@@ -194,6 +194,25 @@ Clicking on the disassembled code will navigate to that address.
 ![image](https://github.com/user-attachments/assets/2842d681-e5dc-49d9-9b0f-4cdb691da3a7)
 
 # Memory Scan
+In the `Scan` tab, first select a value type and enter a value to scan.  
+If you check the Hex checkbox, the value will be displayed in little-endian hex format.  
+![image](https://github.com/user-attachments/assets/152fbe04-69ea-415b-b7b2-164b0d1d46aa)
+![image](https://github.com/user-attachments/assets/ad6f4b6d-e2d4-4d18-b897-80af11863538)
+
+Click `First Scan` in the Scan Result widget. The found results will be displayed.  
+![image](https://github.com/user-attachments/assets/97a813e2-14ca-4016-a6bf-cc71d92949b5)
+
+Change the value and click `Next Scan`. This will scan the previously found addresses for the new value you entered.  
+If the value has changed at a found address, it will be displayed as `* value`.  
+![image](https://github.com/user-attachments/assets/3f0d809e-1b78-43e7-b901-e29409a61033)
+
+Clicking `Stop Scan` while a scan is in progress will stop the scanning.  
+Clicking `New Scan` will clear the table, allowing you to start a new scan from `First Scan`.  
+
+If you enter a regex pattern in Exclude Path, scan ranges that include matching paths will be excluded.  
+For example, the regex pattern `\/system\/|\/dev\/` will exclude any memory ranges with paths containing `/system/` or `/dev/`.  
+The regex pattern `\w+` will exclude any memory ranges with paths containing one or more word characters.  
+![image](https://github.com/user-attachments/assets/de7d32f5-a37a-4369-895e-9791d25b7054)
 
 # Memory Patch
 
