@@ -67,7 +67,7 @@ This will display the memory at the specified address.
 Hexadecimal calculations (e.g., `756966f550 + 100`) are supported.
 
 ## Watch Memory
-Check the `Watch` checkbox to enable memory refresh.
+Check the `Watch` checkbox to enable memory refresh.<br>
 You can adjust the refresh interval by increasing or decreasing the number in the field next to the `Watch` checkbox.<br>
 ![image](https://github.com/user-attachments/assets/027a01df-e0d3-42ff-9e3a-0c406f39fc52)
 
