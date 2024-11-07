@@ -10,6 +10,8 @@
 - [Disassemble](#disassemble)
 - [History](#history)
 - [Watch Function](#watch-function)
+  - [Backtrace](#backtrace)
+  - [Argument menu](#argument-menu)
 - [Watch Registers](#watch-registers)
 - [Watchpoint](#watchpoint)
 - [Memory Scan](#memory-scan)
@@ -105,3 +107,23 @@ To manually add an address, click Add to history on the desired address.<br>
 
 To remove an address, select it and press the Delete key.
 
+## Watch Function
+Navigate to the function address first.  
+Right-click on the address to display the menu.  
+Select `Set Watch Func` to attach Frida's interceptor to that address.  
+![image](https://github.com/user-attachments/assets/37a1c3d0-7df8-425d-9f7c-d7e626894d30)
+
+When the function is called, it will appear in the `Watch on Addr` panel.  
+`[+]` indicates entering the function, while `[-]` indicates leaving it.  
+To adjust the number of arguments to monitor, move the slide bar.  
+To clear the panel, click the Clear button.  
+![image](https://github.com/user-attachments/assets/5c4a966d-4750-4735-b86f-3c9177200364)
+
+### Backtrace
+Click the address, then right-click to display the menu.  
+Select the `Backtrace` option.  
+![image](https://github.com/user-attachments/assets/62867d83-b3e8-4c5d-b143-b385f2c29381)
+
+The backtrace information for that function will be displayed in the `Backtrace` panel.  
+Closing the Backtrace panel will cancel the backtrace for that function.  
+![image](https://github.com/user-attachments/assets/9e8cc22a-53d8-4067-9513-a68158bc388d)
