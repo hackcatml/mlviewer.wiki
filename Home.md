@@ -60,14 +60,15 @@ Run the `frida-server` on your device first.
 
 ## Move to the Offset
 Enter the offset you want to move to from the module base and press Enter or click the "GO" button.  
+Hexadecimal calculations (e.g., `69a4450 + 100`) are supported.  
 This will display the memory at the offset of the specified module in the `Name` input.  
 You can change the module by entering a new name in the `Name` input and pressing Enter.  
-Hexadecimal calculations (e.g., `69a4450 + 100`) are supported.
+![image](https://github.com/user-attachments/assets/35c73b67-03cb-496d-b51b-57d10c797456)
 
 ## Move to the Address
 Enter the address you want to move to and press Enter or click the "GO" button.  
+Hexadecimal calculations (e.g., `756966f550 + 100`) are supported.  
 This will display the memory at the specified address.  
-Hexadecimal calculations (e.g., `756966f550 + 100`) are supported.
 
 ## Hex Edit
 Click the HexEdit button or press F2 to begin editing the memory.<br>
