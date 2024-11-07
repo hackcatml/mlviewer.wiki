@@ -7,6 +7,7 @@
 - [Watch Memory](#watch-memory)
   - [Refresh memory](#refresh-memory)
   - [Move forward, backward](#move-forward-backward)
+- [Read Memory](#read-memory)
 - [Disassemble](#disassemble)
 - [History](#history)
 - [Watch Function](#watch-function)
@@ -21,6 +22,7 @@
 - [Memory Scan](#memory-scan)
 - [Memory Patch](#memory-patch)
 - [Module Dump](#module-dump)
+  - [Il2cpp Dump](#il2cpp-dump)
 
 # Installation
 Download the release and unzip it, or use:
@@ -77,9 +79,9 @@ Hexadecimal calculations (e.g., `756966f550 + 100`) are supported.
 This will display the memory at the specified address.  
 
 # Hex Edit
-Click the HexEdit button or press F2 to begin editing the memory.<br>
+Click the HexEdit button or press `F2` to begin editing the memory.<br>
 Edited memory values will be highlighted in red.<br>
-When finished, click the Done button or press F2 again.<br>
+When finished, click the Done button or press `F2` again.<br>
 ![image](https://github.com/user-attachments/assets/5f836eff-11bc-42c9-9622-643d5eb401d9)
 
 # Watch Memory
@@ -94,6 +96,13 @@ Click the `↻` button or press `F3` to refresh the memory at the current addres
 ## Move Forward, Backward
 Click the `◀︎` or `▶︎` button to navigate through previously visited addresses.<br>
 ![image](https://github.com/user-attachments/assets/9044b2f8-4b0c-4aed-842c-277f5ed253d7)
+
+# Read Memory
+In the hex code viewer, right-click on a 0, 4, 8, or c position, then select the Read option.  
+![image](https://github.com/user-attachments/assets/e58b153b-712e-4d47-905d-1493be9e7335)
+
+The values for uint8, uint16, uint32, uint64, int, float, double, and pointer will be displayed.  
+![image](https://github.com/user-attachments/assets/2655c2f1-1019-4b8d-9074-dfb765b9ef78)
 
 # Disassemble
 Click the `Disasm` button to display the disassembled code for the current address.<br>
@@ -153,7 +162,7 @@ For example, if you enter `310` in the Offset field, the hexdump result for `arg
 ![image](https://github.com/user-attachments/assets/56c73452-9aa8-450e-bac3-b8391fee14f5)
 
 Additionally, you can read values from the hexdump result by selecting the `Read` option.  
-The values for uint8, uint16, uint32, uint64, int, float, double, and pointers will be displayed.  
+The values for uint8, uint16, uint32, uint64, int, float, double, and pointer will be displayed.  
 ![image](https://github.com/user-attachments/assets/ed5d6279-e1a0-4f87-83b1-c5cfa8bec539)
 ![image](https://github.com/user-attachments/assets/778ec980-5851-40ad-983e-5235c9cf1296)
 
@@ -164,7 +173,7 @@ For example, selecting `readUtf8String` for `args0` will execute `ptr(args0).rea
 ### Reset
 Selecting the `Reset` menu will cancel any read options you've chosen, displaying the original argument value before any read option was applied.
 
-## Watch Registers
+# Watch Registers
 Navigate to the address first.  
 Right-click on the address to display the menu.  
 Select `Set Watch Regs` to attach Frida's interceptor to that address.  
@@ -173,7 +182,7 @@ Select `Set Watch Regs` to attach Frida's interceptor to that address.
 Register values will be displayed in the `Watch on Addr` widget.  
 ![image](https://github.com/user-attachments/assets/24413ade-2e66-4b53-83e7-de08f6c95d6e)
 
-## Watchpoint
+# Watchpoint
 Ensure you are running frida-server version 16.5.0 or higher.  
 Navigate to the address, right-click, and select `Set Watchpoint`.  
 Currently, only one watchpoint can be set at a time.  
@@ -184,11 +193,37 @@ If the address is accessed by others, the disassembled code will be displayed.
 Clicking on the disassembled code will navigate to that address.  
 ![image](https://github.com/user-attachments/assets/2842d681-e5dc-49d9-9b0f-4cdb691da3a7)
 
-## Memory Scan
+# Memory Scan
 
-## Memory Patch
+# Memory Patch
 
-## Module Dump
+# Module Dump
+Go to the `List IMG` tab to display loaded modules.  
+![image](https://github.com/user-attachments/assets/7cb9df1a-ec7a-4dea-9505-cc30039e6c9a)
+
+Select the module you want to dump, then click the `Dump` button.  
+![image](https://github.com/user-attachments/assets/e0d2b48c-aeaf-492f-a99a-4b924983277f)
+
+The dumped result will appear in red text, and the dumped file will be located in the `dump` directory.  
+Note: Android .so file needs to be fixed using [SoFixer](https://github.com/F8LEFT/SoFixer).  
+![image](https://github.com/user-attachments/assets/abf0b80e-3d53-4417-a64f-ff2aa8153647)
+
+## Il2cpp Dump
+If the application is a unity game, check the `Unity` checkbox and click the `Dump` button.  
+The Il2cpp dump will be processed using [frida-il2cpp-bridge](https://github.com/vfsfitvnm/frida-il2cpp-bridge).  
+The dumped .cs file will be located in the `dump` directory.  
+![image](https://github.com/user-attachments/assets/a8221862-9693-433f-8125-758702fd36b1)
+
+Drag and drop the dumped .cs file into the `Parse Unity Dump File` dialog, then press the `Parse` button.  
+The parsed Unity data table will be displayed.  
+![image](https://github.com/user-attachments/assets/15786cf4-9e2f-41f1-899f-952c7a2c6587)
+![image](https://github.com/user-attachments/assets/e6032422-4b3d-44cf-9ef9-5b87f0570f79)
+
+If you click the method name on the table, then it will navigate to that address.   
+![image](https://github.com/user-attachments/assets/e6829157-2020-4f9d-82b0-9d29a79eb779)
+
+
+
 
 
 
