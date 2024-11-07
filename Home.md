@@ -12,6 +12,8 @@
 - [Watch Function](#watch-function)
   - [Backtrace](#backtrace)
   - [Argument menu](#argument-menu)
+    - [OnLeave](#onleave)
+    - [Hexdump](#hexdump)
 - [Watch Registers](#watch-registers)
 - [Watchpoint](#watchpoint)
 - [Memory Scan](#memory-scan)
@@ -127,3 +129,12 @@ Select the `Backtrace` option.
 The backtrace information for that function will be displayed in the `Backtrace` panel.  
 Closing the Backtrace panel will cancel the backtrace for that function.  
 ![image](https://github.com/user-attachments/assets/9e8cc22a-53d8-4067-9513-a68158bc388d)
+
+### Argument Menu
+To display the argument menu, click on the argument in the `Watch on Addr` panel, then right-click.  
+![image](https://github.com/user-attachments/assets/c597581d-1cbc-4b8c-8841-9832277825e5)
+
+#### OnLeave
+
+#### Hexdump
+
