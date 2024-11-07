@@ -102,14 +102,15 @@ Click the `Disasm` button to display the disassembled code for the current addre
 # History
 Click the `History` button to view the addresses you've visited.<br>
 You can add comments in the Description column.<br>
-If functions or registers are being watched by the interceptor, they will be marked as `Watch func` or `Watch regs` in the Stat column.<br>
+If functions or registers are being watched by the interceptor, they will be marked as `Watch func` or `Watch regs` in the `Stat` column.<br>
 Clicking an address in the history will navigate to that address.<br>
 ![image](https://github.com/user-attachments/assets/828a0bff-fa10-49e0-b3c1-db1d0570065d)
 
 To manually add an address, click Add to history on the desired address.<br>
 ![image](https://github.com/user-attachments/assets/838b60cb-805a-40fc-9882-c2358c51d06b)
 
-To remove an address, select it and press the Delete key.
+To remove an address, select it and press the Delete key.  
+If the `Stat` of that address is `Watch func` or `Watch regs`, it will also be detached.
 
 # Watch Function
 Navigate to the function address first.  
