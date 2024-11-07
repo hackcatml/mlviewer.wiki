@@ -118,11 +118,11 @@ Right-click on the address to display the menu.
 Select `Set Watch Func` to attach Frida's interceptor to that address.  
 ![image](https://github.com/user-attachments/assets/37a1c3d0-7df8-425d-9f7c-d7e626894d30)
 
-When the function is called, it will appear in the `Watch on Addr` panel.  
+When the function is called, it will appear in the `Watch on Addr` widget.  
 `[+]` indicates entering the function, while `[-]` indicates leaving it.  
 To adjust the number of arguments to monitor, move the slide bar.  
-To clear the panel, click the Clear button.  
-Closing the `Watch on Addr` panel will detach all interceptors.  
+To clear the widget, click the Clear button.  
+Closing the `Watch on Addr` widget will detach all interceptors.  
 ![image](https://github.com/user-attachments/assets/5c4a966d-4750-4735-b86f-3c9177200364)
 
 ## Backtrace
@@ -130,12 +130,12 @@ Click the address, then right-click to display the menu.
 Select the `Backtrace` option.  
 ![image](https://github.com/user-attachments/assets/62867d83-b3e8-4c5d-b143-b385f2c29381)
 
-The backtrace information for that function will be displayed in the `Backtrace` panel.  
-Closing the Backtrace panel will cancel the backtrace for that function.  
+The backtrace information for that function will be displayed in the `Backtrace` widget.  
+Closing the Backtrace widget will cancel the backtrace for that function.  
 ![image](https://github.com/user-attachments/assets/9e8cc22a-53d8-4067-9513-a68158bc388d)
 
 ## Argument Menu
-To display the argument menu, click on the argument in the `Watch on Addr` panel, then right-click.  
+To display the argument menu, click on the argument in the `Watch on Addr` widget, then right-click.  
 ![image](https://github.com/user-attachments/assets/c597581d-1cbc-4b8c-8841-9832277825e5)
 
 ### OnLeave
@@ -145,7 +145,7 @@ By checking the OnLeave checkbox, you can view the value of the argument when th
 
 ### Hexdump
 If the argument is a pointer and you want a hexdump of that address, select the `hexdump` option from the menu.  
-The hexdump result will be displayed in the Hexdump panel.  
+The hexdump result will be displayed in the Hexdump widget.  
 ![image](https://github.com/user-attachments/assets/1b67ceeb-6aad-4e67-ad07-e18f5e84e71f)
 
 You can adjust the hexdump address by entering an offset from the argument's value or by specifying the address directly.  
@@ -163,6 +163,34 @@ For example, selecting `readUtf8String` for `args0` will execute `ptr(args0).rea
 
 ### Reset
 Selecting the `Reset` menu will cancel any read options you've chosen, displaying the original argument value before any read option was applied.
+
+## Watch Registers
+Navigate to the address first.  
+Right-click on the address to display the menu.  
+Select `Set Watch Regs` to attach Frida's interceptor to that address.  
+![image](https://github.com/user-attachments/assets/9a5542d7-e983-4221-a0ef-f4c41fef219c)
+
+Register values will be displayed in the `Watch on Addr` widget.  
+![image](https://github.com/user-attachments/assets/24413ade-2e66-4b53-83e7-de08f6c95d6e)
+
+## Watchpoint
+Ensure you are running frida-server version 16.5.0 or higher.  
+Navigate to the address, right-click, and select `Set Watchpoint`.  
+Currently, only one watchpoint can be set at a time.  
+![image](https://github.com/user-attachments/assets/2f124fe8-eb75-4ef1-96eb-62fa4f673068)
+
+Choose the `size` and `type`, then click `Set`.  
+If the address is accessed by others, the disassembled code will be displayed.  
+Clicking on the disassembled code will navigate to that address.  
+![image](https://github.com/user-attachments/assets/2842d681-e5dc-49d9-9b0f-4cdb691da3a7)
+
+## Memory Scan
+
+## Memory Patch
+
+## Module Dump
+
+
 
 
 
