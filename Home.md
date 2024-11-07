@@ -1,0 +1,76 @@
+## Table of Contents
+- [Installation](#installation)
+- [Attach](#attach)
+- [Move to the Offset](#move-to-the-offset)
+- [Move to the Address](#move-to-the-address)
+- [Watch Memory](#watch-memory)
+- [Disassemble](#disassemble)
+- [History](#history)
+- [Watch Function](#watch-function)
+- [Watch Registers](#watch-registers)
+- [Watchpoint](#watchpoint)
+- [Memory Scan](#memory-scan)
+- [Memory Patch](#memory-patch)
+- [Module Dump](#module-dump)
+
+## Installation
+Download the release and unzip it, or use:
+
+```
+git clone https://github.com/hackcatml/mlviewer
+cd mlviewer
+```
+
+Run:
+```
+./mlviewer_macos.sh (for macOS)
+.\mlviewer_wincon.bat (for Windows)
+```
+
+## Attach
+Run the `frida-server` on your device first.
+
+- **Normal attach:**  
+  Launch the app and click the `Attach` button.
+
+- **Remote attach:**  
+  If running `frida-server` in listening mode with a different port, check the `Remote` checkbox and click the `Attach` button.  
+  Enter the IP address and port, then click "OK."
+
+- **Spawn the app and attach:**  
+  Check the `Spawn` checkbox and click the `Attach` button.  
+  Click the `List` button to display the app's package names.  
+  Enter the package name and click the `Spawn` button.  
+
+  If `frida-server` is running in remote mode, check both `Remote` and `Spawn` checkboxes, then click `Attach`.  
+  Enter the IP address and port, then click the `List` button to display the package names.
+
+- **PID attach:**  
+  Check the `ListPid` checkbox and click `Attach`.  
+  Click the `List` button to view the PID list.  
+  Enter the name of the app you want to attach to, then click `Attach`.
+
+- **Gadget attach:**  
+  This is for Android only.  
+  Click the `Gadget` button and read the instructions.  
+  Starting from version 2.0.0, `frida-portal` is enabled by default.
+
+## Move to the Offset
+Enter the offset you want to move to from the module base and press Enter or click the "GO" button.  
+This will display the memory at the offset of the specified module in the `Name` input.  
+You can change the module by entering a new name in the `Name` input and pressing Enter.  
+Hexadecimal calculations (e.g., `69a4450 + 100`) are supported.
+
+## Move to the Address
+Enter the address you want to move to and press Enter or click the "GO" button.  
+This will display the memory at the specified address.  
+Hexadecimal calculations (e.g., `756966f550 + 100`) are supported.
+
+## Watch Memory
+Check the `Watch` checkbox to enable memory refresh.
+You can adjust the refresh interval by increasing or decreasing the number in the field next to the `Watch` checkbox.<br>
+![image](https://github.com/user-attachments/assets/027a01df-e0d3-42ff-9e3a-0c406f39fc52)
+
+## Disassemble
+Click the `Disasm` button to display the disassembled code for the current address.<br>
+![image](https://github.com/user-attachments/assets/c305726e-cc21-4ad6-b55d-6e11bfc6be2e)
