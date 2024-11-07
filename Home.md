@@ -76,7 +76,7 @@ Click the `Disasm` button to display the disassembled code for the current addre
 ![image](https://github.com/user-attachments/assets/c305726e-cc21-4ad6-b55d-6e11bfc6be2e)
 
 ## History
-Click the History button to view the addresses you've visited.<br>
+Click the `History` button to view the addresses you've visited.<br>
 You can add comments in the Description column.<br>
 If functions or registers are being watched by the interceptor, they will be marked as `Watch func` or `Watch regs` in the Stat column.<br>
 Clicking an address in the history will navigate to that address.<br>
