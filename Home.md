@@ -1,4 +1,4 @@
-## Table of Contents
+# Table of Contents
 - [Installation](#installation)
 - [Attach](#attach)
 - [Move to the Offset](#move-to-the-offset)
@@ -14,13 +14,15 @@
   - [Argument menu](#argument-menu)
     - [OnLeave](#onleave)
     - [Hexdump](#hexdump)
+    - [Other Read Options](#other-read-options)
+    - [Reset](#reset)
 - [Watch Registers](#watch-registers)
 - [Watchpoint](#watchpoint)
 - [Memory Scan](#memory-scan)
 - [Memory Patch](#memory-patch)
 - [Module Dump](#module-dump)
 
-## Installation
+# Installation
 Download the release and unzip it, or use:
 
 ```
@@ -34,7 +36,7 @@ Run:
 .\mlviewer_wincon.bat (for Windows)
 ```
 
-## Attach
+# Attach
 Run the `frida-server` on your device first.
 
 - **Normal attach:**  
@@ -62,42 +64,42 @@ Run the `frida-server` on your device first.
   Click the `Gadget` button and read the instructions.  
   Starting from version 2.0.0, `frida-portal` is enabled by default.
 
-## Move to the Offset
+# Move to the Offset
 Enter the offset you want to move to from the module base and press Enter or click the "GO" button.  
 Hexadecimal calculations (e.g., `69a4450 + 100`) are supported.  
 This will display the memory at the offset of the specified module in the `Name` input.  
 You can change the module by entering a new name in the `Name` input and pressing Enter.  
 ![image](https://github.com/user-attachments/assets/35c73b67-03cb-496d-b51b-57d10c797456)
 
-## Move to the Address
+# Move to the Address
 Enter the address you want to move to and press Enter or click the "GO" button.  
 Hexadecimal calculations (e.g., `756966f550 + 100`) are supported.  
 This will display the memory at the specified address.  
 
-## Hex Edit
+# Hex Edit
 Click the HexEdit button or press F2 to begin editing the memory.<br>
 Edited memory values will be highlighted in red.<br>
 When finished, click the Done button or press F2 again.<br>
 ![image](https://github.com/user-attachments/assets/5f836eff-11bc-42c9-9622-643d5eb401d9)
 
-## Watch Memory
+# Watch Memory
 Check the `Watch` checkbox to enable memory refresh.<br>
 You can adjust the refresh interval by increasing or decreasing the number in the field next to the `Watch` checkbox.<br>
 ![image](https://github.com/user-attachments/assets/027a01df-e0d3-42ff-9e3a-0c406f39fc52)
 
-### Refresh Memory
+## Refresh Memory
 Click the `↻` button or press `F3` to refresh the memory at the current address.<br>
 ![image](https://github.com/user-attachments/assets/0f8bd711-a536-4d6f-ba2d-be5d79684c5e)
 
-### Move Forward, Backward
+## Move Forward, Backward
 Click the `◀︎` or `▶︎` button to navigate through previously visited addresses.<br>
 ![image](https://github.com/user-attachments/assets/9044b2f8-4b0c-4aed-842c-277f5ed253d7)
 
-## Disassemble
+# Disassemble
 Click the `Disasm` button to display the disassembled code for the current address.<br>
 ![image](https://github.com/user-attachments/assets/c305726e-cc21-4ad6-b55d-6e11bfc6be2e)
 
-## History
+# History
 Click the `History` button to view the addresses you've visited.<br>
 You can add comments in the Description column.<br>
 If functions or registers are being watched by the interceptor, they will be marked as `Watch func` or `Watch regs` in the Stat column.<br>
@@ -109,7 +111,7 @@ To manually add an address, click Add to history on the desired address.<br>
 
 To remove an address, select it and press the Delete key.
 
-## Watch Function
+# Watch Function
 Navigate to the function address first.  
 Right-click on the address to display the menu.  
 Select `Set Watch Func` to attach Frida's interceptor to that address.  
@@ -121,7 +123,7 @@ To adjust the number of arguments to monitor, move the slide bar.
 To clear the panel, click the Clear button.  
 ![image](https://github.com/user-attachments/assets/5c4a966d-4750-4735-b86f-3c9177200364)
 
-### Backtrace
+## Backtrace
 Click the address, then right-click to display the menu.  
 Select the `Backtrace` option.  
 ![image](https://github.com/user-attachments/assets/62867d83-b3e8-4c5d-b143-b385f2c29381)
@@ -130,11 +132,41 @@ The backtrace information for that function will be displayed in the `Backtrace`
 Closing the Backtrace panel will cancel the backtrace for that function.  
 ![image](https://github.com/user-attachments/assets/9e8cc22a-53d8-4067-9513-a68158bc388d)
 
-### Argument Menu
+## Argument Menu
 To display the argument menu, click on the argument in the `Watch on Addr` panel, then right-click.  
 ![image](https://github.com/user-attachments/assets/c597581d-1cbc-4b8c-8841-9832277825e5)
 
-#### OnLeave
+### OnLeave
+By checking the OnLeave checkbox, you can view the value of the argument when the function exits. 
+![image](https://github.com/user-attachments/assets/86170d11-0b50-49dc-97f1-6cbdf5ef870c)  
+![image](https://github.com/user-attachments/assets/e787ba94-2598-49e4-b110-ec79262c34ca)
 
-#### Hexdump
+### Hexdump
+If the argument is a pointer and you want a hexdump of that address, select the `hexdump` option from the menu.  
+The hexdump result will be displayed in the Hexdump panel.  
+![image](https://github.com/user-attachments/assets/1b67ceeb-6aad-4e67-ad07-e18f5e84e71f)
+
+You can adjust the hexdump address by entering an offset from the argument's value or by specifying the address directly.  
+For example, if you enter `310` in the Offset field, the hexdump result for `argument's value + 310` will be displayed each time the function is called.  
+![image](https://github.com/user-attachments/assets/56c73452-9aa8-450e-bac3-b8391fee14f5)
+
+Additionally, you can read values from the hexdump result by selecting the `Read` option.  
+The values for uint8, uint16, uint32, uint64, int, float, double, and pointers will be displayed.  
+![image](https://github.com/user-attachments/assets/ed5d6279-e1a0-4f87-83b1-c5cfa8bec539)
+![image](https://github.com/user-attachments/assets/778ec980-5851-40ad-983e-5235c9cf1296)
+
+### Other Read Options
+The argument menu includes various read options, which interpret the argument as `ptr(<argument>).readOption()` format.  
+For example, selecting `readUtf8String` for `args0` will execute `ptr(args0).readUtf8String();`.  
+
+### Reset
+Selecting the `Reset` menu will cancel any read options you've chosen, displaying the original argument value before any read option was applied.
+
+
+
+
+
+
+
+
 
