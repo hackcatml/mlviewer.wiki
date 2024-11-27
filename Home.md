@@ -23,6 +23,7 @@
 - [Memory Patch](#memory-patch)
 - [Module Dump](#module-dump)
   - [Il2cpp Dump](#il2cpp-dump)
+- [Binary Diff](#binary-diff)
 
 # Installation
 Download the release and unzip it, or use:
@@ -249,16 +250,15 @@ The parsed Unity data table will be displayed.
 If you click the method name on the table, then it will navigate to that address.   
 ![image](https://github.com/user-attachments/assets/e6829157-2020-4f9d-82b0-9d29a79eb779)
 
+# Binary Diff
+If you are a modded app analyst, this feature can be quite useful.  
+You can compare two dumped binaries: one from the original app and the other from the modded app. (If it's a .so file, you need to fix it using [SoFixer](https://github.com/F8LEFT/SoFixer/releases/tag/v2.1.7).)
 
+Click "Diff" and provide the two files.
+Select sections to compare or check "All" (this will compare the entire dumped file, from start to end).
+![image](https://github.com/user-attachments/assets/d4a8713f-b3a2-40f3-b764-60f7892f9190)
 
-
-
-
-
-
-
-
-
-
-
+The differences between the two files will be displayed.
+If you want to stop the comparison process, click the "Stop" button.
+![image](https://github.com/user-attachments/assets/5aa564df-d2cd-4f08-8f64-f46098ffa117)
 
